@@ -1,0 +1,71 @@
+﻿/* ===== HEADER ===== */
+
+.header-bar {
+    background: #ffffff !important;
+    border-bottom: 1px solid #ddd;
+    padding: 12px 0;
+}
+
+/* Botón volver */
+.btn-volver {
+    background: none;
+    border: none;
+    font-size: 16px;
+    cursor: pointer;
+    color: #333;
+    padding: 6px 10px;
+}
+
+    .btn-volver:hover {
+        opacity: 0.7;
+    }
+
+/* Icono de tienda */
+.tienda-icono {
+    font-size: 38px;
+    color: #00b315;
+}
+
+/* Caja del usuario */
+.user-box {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.user-name {
+    font-weight: bold;
+    color: #333;
+}
+
+.usuario-badge {
+    background: #e9f9ee;
+    padding: 8px 15px;
+    border-radius: 20px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #0b8f2d;
+}
+
+
+/* ===== FOOTER ===== */
+
+.footer {
+    background: #ffffff;
+    border: 1px solid #e8e8e8;
+    border-radius: 10px;
+    padding: 18px 25px;
+    display: flex;
+    justify-content: space-between;
+    font-size: 16px;
+    color: #444;
+    margin-top: 25px;
+    margin-bottom: 20px;
+}
+
+    .footer strong {
+        font-weight: 600;
+    }
+

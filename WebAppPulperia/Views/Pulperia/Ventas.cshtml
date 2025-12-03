@@ -1,0 +1,133 @@
+﻿
+@{
+    ViewBag.Title = "Ventas";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+
+
+<!-- PANEL IZQUIERDO -->
+<div class="venta-left">
+
+    <div class="volver-btn">
+        <a href="/Pulperia/Dashboard"><i class='bx bx-chevron-left'></i> Volver</a>
+    </div>
+
+    <div class="venta-search-add">
+        <input type="text" placeholder="Buscar producto o código...">
+        <button class="venta-add-btn">+ Agregar Producto</button>
+    </div>
+
+    <table class="venta-table">
+        <thead>
+            <tr>
+                <th>Producto</th>
+                <th>Cantidad</th>
+                <th>Precio</th>
+                <th>Subtotal</th>
+                <th></th>
+            </tr>
+        </thead>
+
+        <tbody>
+            <tr>
+                <td>Leche Deslactosada 1L</td>
+                <td>
+                    <div class="venta-qty">
+                        <button>-</button>
+                        <span>2</span>
+                        <button>+</button>
+                    </div>
+                </td>
+                <td>₡1,250.00</td>
+                <td>₡2,500.00</td>
+                <td><i class="venta-delete">Borrar</i></td>
+            </tr>
+
+            <tr>
+                <td>Huevos Grande x12</td>
+                <td>
+                    <div class="venta-qty">
+                        <button>-</button>
+                        <span>1</span>
+                        <button>+</button>
+                    </div>
+                </td>
+                <td>₡2,100.00</td>
+                <td>₡2,100.00</td>
+                <td><i class="venta-delete">Borrar</i></td>
+            </tr>
+
+            <tr>
+                <td>Pan Cuadrado Integral</td>
+                <td>
+                    <div class="venta-qty">
+                        <button>-</button>
+                        <span>1</span>
+                        <button>+</button>
+                    </div>
+                </td>
+                <td>₡1,575.00</td>
+                <td>₡1,575.00</td>
+                <td><i class="venta-delete">Borrar</i></td>
+            </tr>
+
+            <tr>
+                <td>Refresco Coca Cola 2.5L</td>
+                <td>
+                    <div class="venta-qty">
+                        <button>-</button>
+                        <span>3</span>
+                        <button>+</button>
+                    </div>
+                </td>
+                <td>₡1,800.00</td>
+                <td>₡5,400.00</td>
+                <td><i class="venta-delete">Borrar</i></td>
+            </tr>
+
+            <tr>
+                <td>Galletas Chocochips x200g</td>
+                <td>
+                    <div class="venta-qty">
+                        <button>-</button>
+                        <span>2</span>
+                        <button>+</button>
+                    </div>
+                </td>
+                <td>₡950.00</td>
+                <td>₡1,900.00</td>
+                <td><i class="venta-delete">Borrar</i></td>
+            </tr>
+        </tbody>
+    </table>
+
+    <div class="venta-bottom-info">
+        <span>Total Artículos: 9</span>
+        <span>Total: <strong>₡13,475.00</strong></span>
+    </div>
+
+</div>
+
+<!-- PANEL DERECHO -->
+<div class="venta-right">
+
+    <div class="venta-total-box">
+        <p>Total a Pagar:</p>
+        <h2>₡13,475.00</h2>
+    </div>
+
+    <label>Método de Pago:</label>
+    <select>
+        <option>Seleccionar Método de Pago</option>
+        <option>Efectivo</option>
+        <option>Tarjeta</option>
+        <option>Sinpe</option>
+    </select>
+
+    <button class="venta-pay-btn">Pagar</button>
+    <button class="venta-invoice-btn">Generar Factura</button>
+</div>
+
+</div>
+

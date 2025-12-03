@@ -1,0 +1,38 @@
+﻿
+@{
+    ViewBag.Title = "Login";
+    Layout = "~/Views/Shared/_LayoutLogin.cshtml";
+}
+
+<div class="container">
+
+    <div class="login-card">
+        <div class="icon-container">
+            <img src="~/Content/img/iconoTienda.png" alt="icono" class="icon">
+        </div>
+
+        <h2>Manejo de Pulpería</h2>
+        <p class="subtitle">Por favor use sus credenciales de acceso</p>
+
+        <form>
+
+            <label>Nombre de usuario</label>
+            <input type="text" placeholder="Introduzca su usuario" id="txtUsuario">
+
+            <label>Contraseña</label>
+            <div class="password-container">
+                <input type="password" placeholder="Introduzca su contraseña" class="pass" id="txtPassword">
+                <i class='bxr  bx-eye-alt'></i>
+            </div>
+
+            <h4 id="lblMensaje" class="msg-error"></h4>
+
+            <button type="button" class="btn" id="btnLogin">Log In</button>
+
+
+        </form>
+
+    </div>
+
+</div>
+

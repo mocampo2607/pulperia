@@ -1,0 +1,141 @@
+﻿/* ========== CONTENEDOR PRINCIPAL DE VENTAS ========== */
+.venta-container {
+    display: flex;
+    gap: 25px;
+    margin-top: 25px;
+}
+
+/* Panel izquierdo */
+.venta-left {
+    width: 70%;
+    background: #fff;
+    padding: 20px;
+    border-radius: 12px;
+    border: 1px solid #eee;
+}
+
+/* Panel derecho */
+.venta-right {
+    width: 30%;
+    background: #fff;
+    padding: 20px;
+    border-radius: 12px;
+    border: 1px solid #eee;
+    height: fit-content;
+}
+
+/* ========== BUSCADOR Y BOTÓN AGREGAR ========== */
+.venta-search-add {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 15px;
+}
+
+    .venta-search-add input {
+        flex: 1;
+        padding: 10px;
+        border-radius: 8px;
+        border: 1px solid #ccc;
+    }
+
+.venta-add-btn {
+    border: none;
+    background: #eaf7ff;
+    color: #007bff;
+    padding: 10px 15px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+/* ========== TABLA DE PRODUCTOS ========== */
+.venta-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+    .venta-table th {
+        text-align: left;
+        background: #f1f1f1;
+        padding: 10px;
+    }
+
+    .venta-table td {
+        padding: 12px 10px;
+        border-bottom: 1px solid #eee;
+    }
+
+/* Cantidad */
+.venta-qty {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+    .venta-qty button {
+        width: 28px;
+        height: 28px;
+        border-radius: 50%;
+        border: none;
+        background: #eee;
+        cursor: pointer;
+    }
+
+/* Botón de eliminar */
+.venta-delete {
+    color: #d9534f;
+    cursor: pointer;
+    font-size: 18px;
+}
+
+/* Totales bottom */
+.venta-bottom-info {
+    margin-top: 15px;
+    display: flex;
+    justify-content: space-between;
+    font-weight: bold;
+}
+
+/* ========== PANEL DERECHO (TOTAL A PAGAR) ========== */
+.venta-total-box p {
+    font-size: 15px;
+    margin: 0;
+    color: #444;
+}
+
+.venta-total-box h2 {
+    color: #0fb200;
+    margin: 5px 0 20px 0;
+    font-size: 28px;
+}
+
+/* Select */
+.venta-right select {
+    width: 100%;
+    padding: 12px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    margin-bottom: 20px;
+}
+
+/* Botón pagar */
+.venta-pay-btn {
+    width: 100%;
+    padding: 15px;
+    background: #06b040;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+/* Botón factura */
+.venta-invoice-btn {
+    width: 100%;
+    padding: 12px;
+    background: #eee;
+    border: none;
+    border-radius: 8px;
+    margin-top: 15px;
+    cursor: pointer;
+}

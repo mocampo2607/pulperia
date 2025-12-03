@@ -1,0 +1,257 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Schema Namespace="DBPULPERIAModel.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+  <EntityType Name="TC_CLIENTE">
+    <Key>
+      <PropertyRef Name="TC_Id_Cliente" />
+    </Key>
+    <Property Name="TC_Id_Cliente" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="TC_Nombre" Type="varchar" MaxLength="50" />
+    <Property Name="TC_Apellidos" Type="varchar" MaxLength="50" />
+    <Property Name="TC_Telefono" Type="varchar" MaxLength="15" />
+    <Property Name="TC_Correo" Type="varchar" MaxLength="50" />
+  </EntityType>
+  <EntityType Name="TD_DETALLE_FACTURA">
+    <Key>
+      <PropertyRef Name="TD_Id_Detalle" />
+    </Key>
+    <Property Name="TD_Id_Detalle" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="TF_Id_Factura" Type="int" />
+    <Property Name="TP_Id_Producto" Type="int" />
+    <Property Name="TD_Cantidad" Type="int" />
+    <Property Name="TD_Precio_Unitario" Type="decimal" Precision="10" Scale="2" />
+    <Property Name="TD_Subtotal" Type="decimal" Precision="10" Scale="2" />
+  </EntityType>
+  <EntityType Name="TE_EMPLEADO">
+    <Key>
+      <PropertyRef Name="TE_Id_Empleado" />
+    </Key>
+    <Property Name="TE_Id_Empleado" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="TE_Nombre" Type="varchar" MaxLength="50" />
+    <Property Name="TE_Rol" Type="varchar" MaxLength="30" />
+  </EntityType>
+  <EntityType Name="TF_FACTURA">
+    <Key>
+      <PropertyRef Name="TF_Id_Factura" />
+    </Key>
+    <Property Name="TF_Id_Factura" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="TC_Id_Cliente" Type="int" />
+    <Property Name="TE_Id_Empleado" Type="int" />
+    <Property Name="TF_Fecha" Type="date" />
+    <Property Name="TF_Total" Type="decimal" Precision="10" Scale="2" />
+  </EntityType>
+  <EntityType Name="TP_PRODUCTO">
+    <Key>
+      <PropertyRef Name="TP_Id_Producto" />
+    </Key>
+    <Property Name="TP_Id_Producto" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="TPR_Id_Proveedor" Type="int" />
+    <Property Name="TP_Nombre" Type="varchar" MaxLength="50" />
+    <Property Name="TP_Precio_Venta" Type="decimal" Precision="10" Scale="2" />
+    <Property Name="TP_Stock" Type="int" />
+  </EntityType>
+  <EntityType Name="TPA_PAGO">
+    <Key>
+      <PropertyRef Name="TPA_Id_Pago" />
+    </Key>
+    <Property Name="TPA_Id_Pago" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="TF_Id_Factura" Type="int" />
+    <Property Name="TPA_Monto" Type="decimal" Precision="10" Scale="2" />
+    <Property Name="TPA_Fecha" Type="date" />
+    <Property Name="TPA_Metodo" Type="varchar" MaxLength="20" />
+  </EntityType>
+  <EntityType Name="TPR_PROVEEDOR">
+    <Key>
+      <PropertyRef Name="TPR_Id_Proveedor" />
+    </Key>
+    <Property Name="TPR_Id_Proveedor" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="TPR_Nombre" Type="varchar" MaxLength="50" />
+    <Property Name="TPR_Contacto" Type="varchar" MaxLength="50" />
+    <Property Name="TPR_Telefono" Type="varchar" MaxLength="15" />
+  </EntityType>
+  <Association Name="FK_DETALLE_FACTURA">
+    <End Role="TF_FACTURA" Type="Self.TF_FACTURA" Multiplicity="0..1" />
+    <End Role="TD_DETALLE_FACTURA" Type="Self.TD_DETALLE_FACTURA" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="TF_FACTURA">
+        <PropertyRef Name="TF_Id_Factura" />
+      </Principal>
+      <Dependent Role="TD_DETALLE_FACTURA">
+        <PropertyRef Name="TF_Id_Factura" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_DETALLE_PRODUCTO">
+    <End Role="TP_PRODUCTO" Type="Self.TP_PRODUCTO" Multiplicity="0..1" />
+    <End Role="TD_DETALLE_FACTURA" Type="Self.TD_DETALLE_FACTURA" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="TP_PRODUCTO">
+        <PropertyRef Name="TP_Id_Producto" />
+      </Principal>
+      <Dependent Role="TD_DETALLE_FACTURA">
+        <PropertyRef Name="TP_Id_Producto" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_FACTURA_CLIENTE">
+    <End Role="TC_CLIENTE" Type="Self.TC_CLIENTE" Multiplicity="0..1" />
+    <End Role="TF_FACTURA" Type="Self.TF_FACTURA" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="TC_CLIENTE">
+        <PropertyRef Name="TC_Id_Cliente" />
+      </Principal>
+      <Dependent Role="TF_FACTURA">
+        <PropertyRef Name="TC_Id_Cliente" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_FACTURA_EMPLEADO">
+    <End Role="TE_EMPLEADO" Type="Self.TE_EMPLEADO" Multiplicity="0..1" />
+    <End Role="TF_FACTURA" Type="Self.TF_FACTURA" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="TE_EMPLEADO">
+        <PropertyRef Name="TE_Id_Empleado" />
+      </Principal>
+      <Dependent Role="TF_FACTURA">
+        <PropertyRef Name="TE_Id_Empleado" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_PAGO_FACTURA">
+    <End Role="TF_FACTURA" Type="Self.TF_FACTURA" Multiplicity="0..1" />
+    <End Role="TPA_PAGO" Type="Self.TPA_PAGO" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="TF_FACTURA">
+        <PropertyRef Name="TF_Id_Factura" />
+      </Principal>
+      <Dependent Role="TPA_PAGO">
+        <PropertyRef Name="TF_Id_Factura" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_PRODUCTO_PROVEEDOR">
+    <End Role="TPR_PROVEEDOR" Type="Self.TPR_PROVEEDOR" Multiplicity="0..1" />
+    <End Role="TP_PRODUCTO" Type="Self.TP_PRODUCTO" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="TPR_PROVEEDOR">
+        <PropertyRef Name="TPR_Id_Proveedor" />
+      </Principal>
+      <Dependent Role="TP_PRODUCTO">
+        <PropertyRef Name="TPR_Id_Proveedor" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Function Name="pr_ConsultarClientes" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo" />
+  <Function Name="pr_ConsultarDetalleFactura" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo" />
+  <Function Name="pr_ConsultarEmpleados" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo" />
+  <Function Name="pr_ConsultarFacturas" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo" />
+  <Function Name="pr_ConsultarPagos" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo" />
+  <Function Name="pr_ConsultarProductos" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo" />
+  <Function Name="pr_ConsultarProveedores" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo" />
+  <Function Name="pr_EliminarCliente" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+    <Parameter Name="IdCliente" Type="int" Mode="In" />
+    <Parameter Name="Resultado" Type="int" Mode="InOut" />
+  </Function>
+  <Function Name="pr_EliminarDetalleFactura" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+    <Parameter Name="IdDetalle" Type="int" Mode="In" />
+    <Parameter Name="Resultado" Type="int" Mode="InOut" />
+  </Function>
+  <Function Name="pr_EliminarEmpleado" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+    <Parameter Name="IdEmpleado" Type="int" Mode="In" />
+    <Parameter Name="Resultado" Type="int" Mode="InOut" />
+  </Function>
+  <Function Name="pr_EliminarFactura" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+    <Parameter Name="IdFactura" Type="int" Mode="In" />
+    <Parameter Name="Resultado" Type="int" Mode="InOut" />
+  </Function>
+  <Function Name="pr_EliminarPago" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+    <Parameter Name="IdPago" Type="int" Mode="In" />
+    <Parameter Name="Resultado" Type="int" Mode="InOut" />
+  </Function>
+  <Function Name="pr_EliminarProducto" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+    <Parameter Name="IdProducto" Type="int" Mode="In" />
+    <Parameter Name="Resultado" Type="int" Mode="InOut" />
+  </Function>
+  <Function Name="pr_EliminarProveedor" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+    <Parameter Name="IdProveedor" Type="int" Mode="In" />
+    <Parameter Name="Resultado" Type="int" Mode="InOut" />
+  </Function>
+  <Function Name="pr_InsertarCliente" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+    <Parameter Name="Nombre" Type="nvarchar" Mode="In" />
+    <Parameter Name="Apellidos" Type="nvarchar" Mode="In" />
+    <Parameter Name="Telefono" Type="nvarchar" Mode="In" />
+    <Parameter Name="Correo" Type="nvarchar" Mode="In" />
+    <Parameter Name="Resultado" Type="int" Mode="InOut" />
+  </Function>
+  <Function Name="pr_InsertarDetalleFactura" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+    <Parameter Name="IdFactura" Type="int" Mode="In" />
+    <Parameter Name="IdProducto" Type="int" Mode="In" />
+    <Parameter Name="Cantidad" Type="int" Mode="In" />
+    <Parameter Name="PrecioUnitario" Type="decimal" Mode="In" />
+    <Parameter Name="Resultado" Type="int" Mode="InOut" />
+  </Function>
+  <Function Name="pr_InsertarEmpleado" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+    <Parameter Name="Nombre" Type="nvarchar" Mode="In" />
+    <Parameter Name="Rol" Type="nvarchar" Mode="In" />
+    <Parameter Name="Resultado" Type="int" Mode="InOut" />
+  </Function>
+  <Function Name="pr_InsertarFactura" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+    <Parameter Name="IdCliente" Type="int" Mode="In" />
+    <Parameter Name="IdEmpleado" Type="int" Mode="In" />
+    <Parameter Name="Fecha" Type="date" Mode="In" />
+    <Parameter Name="Total" Type="decimal" Mode="In" />
+    <Parameter Name="Resultado" Type="int" Mode="InOut" />
+  </Function>
+  <Function Name="pr_InsertarPago" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+    <Parameter Name="IdFactura" Type="int" Mode="In" />
+    <Parameter Name="Monto" Type="decimal" Mode="In" />
+    <Parameter Name="Fecha" Type="date" Mode="In" />
+    <Parameter Name="Metodo" Type="nvarchar" Mode="In" />
+    <Parameter Name="Resultado" Type="int" Mode="InOut" />
+  </Function>
+  <Function Name="pr_InsertarProducto" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+    <Parameter Name="IdProveedor" Type="int" Mode="In" />
+    <Parameter Name="Nombre" Type="nvarchar" Mode="In" />
+    <Parameter Name="PrecioVenta" Type="decimal" Mode="In" />
+    <Parameter Name="Stock" Type="int" Mode="In" />
+    <Parameter Name="Resultado" Type="int" Mode="InOut" />
+  </Function>
+  <Function Name="pr_InsertarProveedor" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+    <Parameter Name="Nombre" Type="nvarchar" Mode="In" />
+    <Parameter Name="Contacto" Type="nvarchar" Mode="In" />
+    <Parameter Name="Telefono" Type="nvarchar" Mode="In" />
+    <Parameter Name="Resultado" Type="int" Mode="InOut" />
+  </Function>
+  <EntityContainer Name="DBPULPERIAModelStoreContainer">
+    <EntitySet Name="TC_CLIENTE" EntityType="Self.TC_CLIENTE" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="TD_DETALLE_FACTURA" EntityType="Self.TD_DETALLE_FACTURA" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="TE_EMPLEADO" EntityType="Self.TE_EMPLEADO" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="TF_FACTURA" EntityType="Self.TF_FACTURA" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="TP_PRODUCTO" EntityType="Self.TP_PRODUCTO" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="TPA_PAGO" EntityType="Self.TPA_PAGO" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="TPR_PROVEEDOR" EntityType="Self.TPR_PROVEEDOR" Schema="dbo" store:Type="Tables" />
+    <AssociationSet Name="FK_DETALLE_FACTURA" Association="Self.FK_DETALLE_FACTURA">
+      <End Role="TF_FACTURA" EntitySet="TF_FACTURA" />
+      <End Role="TD_DETALLE_FACTURA" EntitySet="TD_DETALLE_FACTURA" />
+    </AssociationSet>
+    <AssociationSet Name="FK_DETALLE_PRODUCTO" Association="Self.FK_DETALLE_PRODUCTO">
+      <End Role="TP_PRODUCTO" EntitySet="TP_PRODUCTO" />
+      <End Role="TD_DETALLE_FACTURA" EntitySet="TD_DETALLE_FACTURA" />
+    </AssociationSet>
+    <AssociationSet Name="FK_FACTURA_CLIENTE" Association="Self.FK_FACTURA_CLIENTE">
+      <End Role="TC_CLIENTE" EntitySet="TC_CLIENTE" />
+      <End Role="TF_FACTURA" EntitySet="TF_FACTURA" />
+    </AssociationSet>
+    <AssociationSet Name="FK_FACTURA_EMPLEADO" Association="Self.FK_FACTURA_EMPLEADO">
+      <End Role="TE_EMPLEADO" EntitySet="TE_EMPLEADO" />
+      <End Role="TF_FACTURA" EntitySet="TF_FACTURA" />
+    </AssociationSet>
+    <AssociationSet Name="FK_PAGO_FACTURA" Association="Self.FK_PAGO_FACTURA">
+      <End Role="TF_FACTURA" EntitySet="TF_FACTURA" />
+      <End Role="TPA_PAGO" EntitySet="TPA_PAGO" />
+    </AssociationSet>
+    <AssociationSet Name="FK_PRODUCTO_PROVEEDOR" Association="Self.FK_PRODUCTO_PROVEEDOR">
+      <End Role="TPR_PROVEEDOR" EntitySet="TPR_PROVEEDOR" />
+      <End Role="TP_PRODUCTO" EntitySet="TP_PRODUCTO" />
+    </AssociationSet>
+  </EntityContainer>
+</Schema>

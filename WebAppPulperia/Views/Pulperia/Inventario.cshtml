@@ -1,0 +1,131 @@
+﻿
+@{
+    ViewBag.Title = "Inventario";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+@{
+    ViewBag.Title = "Inventario de Productos";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="inventario-container">
+
+    <div class="volver-btn">
+        <a href="/Pulperia/Dashboard"><i class='bx bx-chevron-left'></i> Volver</a>
+    </div>
+
+    <h2 class="titulo-inventario">Inventario de Productos</h2>
+
+
+    <div class="buscador-filtros">
+        <div class="buscar">
+            <input type="text" placeholder="Escriba el nombre del producto..." />
+        </div>
+
+        <div class="filtro">
+            <select>
+                <option value="">Todos</option>
+                <option>Granos</option>
+                <option>Panadería</option>
+                <option>Lácteos</option>
+                <option>Bebidas</option>
+                <option>Vegetales</option>
+                <option>Embutidos</option>
+            </select>
+        </div>
+
+        <div class="btn-buscar">
+            <button class="btn-buscar-green"><i class='bx bx-search'></i> Buscar</button>
+        </div>
+    </div>
+
+    <div class="tabla-inventario">
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Nombre</th>
+                    <th>Categoría</th>
+                    <th>Fecha de Caducidad</th>
+                    <th>Precio</th>
+                    <th>Stock</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                <tr>
+                    <td>P001</td>
+                    <td>Café Orgánico La Finca</td>
+                    <td>Granos</td>
+                    <td>2024-12-31</td>
+                    <td>₡6,300.00</td>
+                    <td>150</td>
+                    <td class="acciones">
+                        <button class="btn-editar"><i class='bx bx-edit'></i></button>
+                        <button class="btn-eliminar"><i class='bx bx-trash'></i></button>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>P002</td>
+                    <td>Pan Integral Artesanal</td>
+                    <td>Panadería</td>
+                    <td>2024-07-20</td>
+                    <td>₡2,100.00</td>
+                    <td>50</td>
+                    <td class="acciones">
+                        <button class="btn-editar"><i class='bx bx-edit'></i></button>
+                        <button class="btn-eliminar"><i class='bx bx-trash'></i></button>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>P003</td>
+                    <td>Leche Fresca Entera 1L</td>
+                    <td>Lácteos</td>
+                    <td>2024-07-25</td>
+                    <td>₡750.00</td>
+                    <td>80</td>
+                    <td class="acciones">
+                        <button class="btn-editar"><i class='bx bx-edit'></i></button>
+                        <button class="btn-eliminar"><i class='bx bx-trash'></i></button>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>P004</td>
+                    <td>Jugo de Naranja Natural 1L</td>
+                    <td>Bebidas</td>
+                    <td>2024-08-15</td>
+                    <td>₡1,750.00</td>
+                    <td>120</td>
+                    <td class="acciones">
+                        <button class="btn-editar"><i class='bx bx-edit'></i></button>
+                        <button class="btn-eliminar"><i class='bx bx-trash'></i></button>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>P005</td>
+                    <td>Queso Fresco Casero</td>
+                    <td>Lácteos</td>
+                    <td>2024-08-01</td>
+                    <td>₡2,500.00</td>
+                    <td>30</td>
+                    <td class="acciones">
+                        <button class="btn-editar"><i class='bx bx-edit'></i></button>
+                        <button class="btn-eliminar"><i class='bx bx-trash'></i></button>
+                    </td>
+                </tr>
+
+            </tbody>
+        </table>
+    </div>
+
+    <div class="btn-add-container">
+        <button class="btn-add"><i class='bx bx-plus'></i> Añadir Producto</button>
+    </div>
+
+</div>

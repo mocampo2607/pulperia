@@ -1,0 +1,169 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+  <EntityContainerMapping StorageEntityContainer="DBPULPERIAModelStoreContainer" CdmEntityContainer="DBPULPERIAEntities">
+    <EntitySetMapping Name="TC_CLIENTE">
+      <EntityTypeMapping TypeName="DBPULPERIAModel.TC_CLIENTE">
+        <MappingFragment StoreEntitySet="TC_CLIENTE">
+          <ScalarProperty Name="TC_Id_Cliente" ColumnName="TC_Id_Cliente" />
+          <ScalarProperty Name="TC_Nombre" ColumnName="TC_Nombre" />
+          <ScalarProperty Name="TC_Apellidos" ColumnName="TC_Apellidos" />
+          <ScalarProperty Name="TC_Telefono" ColumnName="TC_Telefono" />
+          <ScalarProperty Name="TC_Correo" ColumnName="TC_Correo" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="TD_DETALLE_FACTURA">
+      <EntityTypeMapping TypeName="DBPULPERIAModel.TD_DETALLE_FACTURA">
+        <MappingFragment StoreEntitySet="TD_DETALLE_FACTURA">
+          <ScalarProperty Name="TD_Id_Detalle" ColumnName="TD_Id_Detalle" />
+          <ScalarProperty Name="TF_Id_Factura" ColumnName="TF_Id_Factura" />
+          <ScalarProperty Name="TP_Id_Producto" ColumnName="TP_Id_Producto" />
+          <ScalarProperty Name="TD_Cantidad" ColumnName="TD_Cantidad" />
+          <ScalarProperty Name="TD_Precio_Unitario" ColumnName="TD_Precio_Unitario" />
+          <ScalarProperty Name="TD_Subtotal" ColumnName="TD_Subtotal" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="TE_EMPLEADO">
+      <EntityTypeMapping TypeName="DBPULPERIAModel.TE_EMPLEADO">
+        <MappingFragment StoreEntitySet="TE_EMPLEADO">
+          <ScalarProperty Name="TE_Id_Empleado" ColumnName="TE_Id_Empleado" />
+          <ScalarProperty Name="TE_Nombre" ColumnName="TE_Nombre" />
+          <ScalarProperty Name="TE_Rol" ColumnName="TE_Rol" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="TF_FACTURA">
+      <EntityTypeMapping TypeName="DBPULPERIAModel.TF_FACTURA">
+        <MappingFragment StoreEntitySet="TF_FACTURA">
+          <ScalarProperty Name="TF_Id_Factura" ColumnName="TF_Id_Factura" />
+          <ScalarProperty Name="TC_Id_Cliente" ColumnName="TC_Id_Cliente" />
+          <ScalarProperty Name="TE_Id_Empleado" ColumnName="TE_Id_Empleado" />
+          <ScalarProperty Name="TF_Fecha" ColumnName="TF_Fecha" />
+          <ScalarProperty Name="TF_Total" ColumnName="TF_Total" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="TP_PRODUCTO">
+      <EntityTypeMapping TypeName="DBPULPERIAModel.TP_PRODUCTO">
+        <MappingFragment StoreEntitySet="TP_PRODUCTO">
+          <ScalarProperty Name="TP_Id_Producto" ColumnName="TP_Id_Producto" />
+          <ScalarProperty Name="TPR_Id_Proveedor" ColumnName="TPR_Id_Proveedor" />
+          <ScalarProperty Name="TP_Nombre" ColumnName="TP_Nombre" />
+          <ScalarProperty Name="TP_Precio_Venta" ColumnName="TP_Precio_Venta" />
+          <ScalarProperty Name="TP_Stock" ColumnName="TP_Stock" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="TPA_PAGO">
+      <EntityTypeMapping TypeName="DBPULPERIAModel.TPA_PAGO">
+        <MappingFragment StoreEntitySet="TPA_PAGO">
+          <ScalarProperty Name="TPA_Id_Pago" ColumnName="TPA_Id_Pago" />
+          <ScalarProperty Name="TF_Id_Factura" ColumnName="TF_Id_Factura" />
+          <ScalarProperty Name="TPA_Monto" ColumnName="TPA_Monto" />
+          <ScalarProperty Name="TPA_Fecha" ColumnName="TPA_Fecha" />
+          <ScalarProperty Name="TPA_Metodo" ColumnName="TPA_Metodo" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="TPR_PROVEEDOR">
+      <EntityTypeMapping TypeName="DBPULPERIAModel.TPR_PROVEEDOR">
+        <MappingFragment StoreEntitySet="TPR_PROVEEDOR">
+          <ScalarProperty Name="TPR_Id_Proveedor" ColumnName="TPR_Id_Proveedor" />
+          <ScalarProperty Name="TPR_Nombre" ColumnName="TPR_Nombre" />
+          <ScalarProperty Name="TPR_Contacto" ColumnName="TPR_Contacto" />
+          <ScalarProperty Name="TPR_Telefono" ColumnName="TPR_Telefono" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <FunctionImportMapping FunctionImportName="pr_ConsultarClientes" FunctionName="DBPULPERIAModel.Store.pr_ConsultarClientes">
+      <ResultMapping>
+        <ComplexTypeMapping TypeName="DBPULPERIAModel.pr_ConsultarClientes_Result">
+          <ScalarProperty Name="TC_Id_Cliente" ColumnName="TC_Id_Cliente" />
+          <ScalarProperty Name="TC_Nombre" ColumnName="TC_Nombre" />
+          <ScalarProperty Name="TC_Apellidos" ColumnName="TC_Apellidos" />
+          <ScalarProperty Name="TC_Telefono" ColumnName="TC_Telefono" />
+          <ScalarProperty Name="TC_Correo" ColumnName="TC_Correo" />
+        </ComplexTypeMapping>
+      </ResultMapping>
+    </FunctionImportMapping>
+    <FunctionImportMapping FunctionImportName="pr_ConsultarDetalleFactura" FunctionName="DBPULPERIAModel.Store.pr_ConsultarDetalleFactura">
+      <ResultMapping>
+        <ComplexTypeMapping TypeName="DBPULPERIAModel.pr_ConsultarDetalleFactura_Result">
+          <ScalarProperty Name="TD_Id_Detalle" ColumnName="TD_Id_Detalle" />
+          <ScalarProperty Name="TF_Id_Factura" ColumnName="TF_Id_Factura" />
+          <ScalarProperty Name="TP_Id_Producto" ColumnName="TP_Id_Producto" />
+          <ScalarProperty Name="TD_Cantidad" ColumnName="TD_Cantidad" />
+          <ScalarProperty Name="TD_Precio_Unitario" ColumnName="TD_Precio_Unitario" />
+          <ScalarProperty Name="TD_Subtotal" ColumnName="TD_Subtotal" />
+        </ComplexTypeMapping>
+      </ResultMapping>
+    </FunctionImportMapping>
+    <FunctionImportMapping FunctionImportName="pr_ConsultarEmpleados" FunctionName="DBPULPERIAModel.Store.pr_ConsultarEmpleados">
+      <ResultMapping>
+        <ComplexTypeMapping TypeName="DBPULPERIAModel.pr_ConsultarEmpleados_Result">
+          <ScalarProperty Name="TE_Id_Empleado" ColumnName="TE_Id_Empleado" />
+          <ScalarProperty Name="TE_Nombre" ColumnName="TE_Nombre" />
+          <ScalarProperty Name="TE_Rol" ColumnName="TE_Rol" />
+        </ComplexTypeMapping>
+      </ResultMapping>
+    </FunctionImportMapping>
+    <FunctionImportMapping FunctionImportName="pr_ConsultarFacturas" FunctionName="DBPULPERIAModel.Store.pr_ConsultarFacturas">
+      <ResultMapping>
+        <ComplexTypeMapping TypeName="DBPULPERIAModel.pr_ConsultarFacturas_Result">
+          <ScalarProperty Name="TF_Id_Factura" ColumnName="TF_Id_Factura" />
+          <ScalarProperty Name="TC_Id_Cliente" ColumnName="TC_Id_Cliente" />
+          <ScalarProperty Name="TE_Id_Empleado" ColumnName="TE_Id_Empleado" />
+          <ScalarProperty Name="TF_Fecha" ColumnName="TF_Fecha" />
+          <ScalarProperty Name="TF_Total" ColumnName="TF_Total" />
+        </ComplexTypeMapping>
+      </ResultMapping>
+    </FunctionImportMapping>
+    <FunctionImportMapping FunctionImportName="pr_ConsultarPagos" FunctionName="DBPULPERIAModel.Store.pr_ConsultarPagos">
+      <ResultMapping>
+        <ComplexTypeMapping TypeName="DBPULPERIAModel.pr_ConsultarPagos_Result">
+          <ScalarProperty Name="TPA_Id_Pago" ColumnName="TPA_Id_Pago" />
+          <ScalarProperty Name="TF_Id_Factura" ColumnName="TF_Id_Factura" />
+          <ScalarProperty Name="TPA_Monto" ColumnName="TPA_Monto" />
+          <ScalarProperty Name="TPA_Fecha" ColumnName="TPA_Fecha" />
+          <ScalarProperty Name="TPA_Metodo" ColumnName="TPA_Metodo" />
+        </ComplexTypeMapping>
+      </ResultMapping>
+    </FunctionImportMapping>
+    <FunctionImportMapping FunctionImportName="pr_ConsultarProductos" FunctionName="DBPULPERIAModel.Store.pr_ConsultarProductos">
+      <ResultMapping>
+        <ComplexTypeMapping TypeName="DBPULPERIAModel.pr_ConsultarProductos_Result">
+          <ScalarProperty Name="TP_Id_Producto" ColumnName="TP_Id_Producto" />
+          <ScalarProperty Name="TPR_Id_Proveedor" ColumnName="TPR_Id_Proveedor" />
+          <ScalarProperty Name="TP_Nombre" ColumnName="TP_Nombre" />
+          <ScalarProperty Name="TP_Precio_Venta" ColumnName="TP_Precio_Venta" />
+          <ScalarProperty Name="TP_Stock" ColumnName="TP_Stock" />
+        </ComplexTypeMapping>
+      </ResultMapping>
+    </FunctionImportMapping>
+    <FunctionImportMapping FunctionImportName="pr_ConsultarProveedores" FunctionName="DBPULPERIAModel.Store.pr_ConsultarProveedores">
+      <ResultMapping>
+        <ComplexTypeMapping TypeName="DBPULPERIAModel.pr_ConsultarProveedores_Result">
+          <ScalarProperty Name="TPR_Id_Proveedor" ColumnName="TPR_Id_Proveedor" />
+          <ScalarProperty Name="TPR_Nombre" ColumnName="TPR_Nombre" />
+          <ScalarProperty Name="TPR_Contacto" ColumnName="TPR_Contacto" />
+          <ScalarProperty Name="TPR_Telefono" ColumnName="TPR_Telefono" />
+        </ComplexTypeMapping>
+      </ResultMapping>
+    </FunctionImportMapping>
+    <FunctionImportMapping FunctionImportName="pr_EliminarCliente" FunctionName="DBPULPERIAModel.Store.pr_EliminarCliente" />
+    <FunctionImportMapping FunctionImportName="pr_EliminarDetalleFactura" FunctionName="DBPULPERIAModel.Store.pr_EliminarDetalleFactura" />
+    <FunctionImportMapping FunctionImportName="pr_EliminarEmpleado" FunctionName="DBPULPERIAModel.Store.pr_EliminarEmpleado" />
+    <FunctionImportMapping FunctionImportName="pr_EliminarFactura" FunctionName="DBPULPERIAModel.Store.pr_EliminarFactura" />
+    <FunctionImportMapping FunctionImportName="pr_EliminarPago" FunctionName="DBPULPERIAModel.Store.pr_EliminarPago" />
+    <FunctionImportMapping FunctionImportName="pr_EliminarProducto" FunctionName="DBPULPERIAModel.Store.pr_EliminarProducto" />
+    <FunctionImportMapping FunctionImportName="pr_EliminarProveedor" FunctionName="DBPULPERIAModel.Store.pr_EliminarProveedor" />
+    <FunctionImportMapping FunctionImportName="pr_InsertarCliente" FunctionName="DBPULPERIAModel.Store.pr_InsertarCliente" />
+    <FunctionImportMapping FunctionImportName="pr_InsertarDetalleFactura" FunctionName="DBPULPERIAModel.Store.pr_InsertarDetalleFactura" />
+    <FunctionImportMapping FunctionImportName="pr_InsertarEmpleado" FunctionName="DBPULPERIAModel.Store.pr_InsertarEmpleado" />
+    <FunctionImportMapping FunctionImportName="pr_InsertarFactura" FunctionName="DBPULPERIAModel.Store.pr_InsertarFactura" />
+    <FunctionImportMapping FunctionImportName="pr_InsertarPago" FunctionName="DBPULPERIAModel.Store.pr_InsertarPago" />
+    <FunctionImportMapping FunctionImportName="pr_InsertarProducto" FunctionName="DBPULPERIAModel.Store.pr_InsertarProducto" />
+    <FunctionImportMapping FunctionImportName="pr_InsertarProveedor" FunctionName="DBPULPERIAModel.Store.pr_InsertarProveedor" />
+  </EntityContainerMapping>
+</Mapping>

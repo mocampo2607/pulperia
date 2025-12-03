@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="f621f61655864dacb4ea1a227943b10c" Name="Diagram1">
+        <EntityTypeShape EntityType="DBPULPERIAModel.TC_CLIENTE" Width="1.5" PointX="0.75" PointY="3.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="DBPULPERIAModel.TD_DETALLE_FACTURA" Width="1.5" PointX="5.25" PointY="3.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="DBPULPERIAModel.TE_EMPLEADO" Width="1.5" PointX="0.75" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="DBPULPERIAModel.TF_FACTURA" Width="1.5" PointX="3" PointY="3.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="DBPULPERIAModel.TP_PRODUCTO" Width="1.5" PointX="3" PointY="8.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="DBPULPERIAModel.TPA_PAGO" Width="1.5" PointX="5.25" PointY="6.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="DBPULPERIAModel.TPR_PROVEEDOR" Width="1.5" PointX="0.75" PointY="8.625" IsExpanded="true" />
+        <AssociationConnector Association="DBPULPERIAModel.FK_FACTURA_CLIENTE" ManuallyRouted="false" />
+        <AssociationConnector Association="DBPULPERIAModel.FK_DETALLE_FACTURA" ManuallyRouted="false" />
+        <AssociationConnector Association="DBPULPERIAModel.FK_DETALLE_PRODUCTO" ManuallyRouted="false" />
+        <AssociationConnector Association="DBPULPERIAModel.FK_FACTURA_EMPLEADO" ManuallyRouted="false" />
+        <AssociationConnector Association="DBPULPERIAModel.FK_PAGO_FACTURA" ManuallyRouted="false" />
+        <AssociationConnector Association="DBPULPERIAModel.FK_PRODUCTO_PROVEEDOR" ManuallyRouted="false" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>

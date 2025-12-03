@@ -1,0 +1,71 @@
+﻿* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Segoe UI", sans-serif;
+}
+
+body {
+    background: #ffffff;
+}
+
+/* ===== TITULO ===== */
+
+.titulo {
+    text-align: center;
+    margin: 40px 0 10px;
+    font-size: 28px;
+    color: #333;
+}
+
+/* ===== GRID ===== */
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 30px;
+    padding: 20px 60px 40px;
+}
+
+.card {
+    background: #fff;
+    padding: 25px;
+    text-align: center;
+    border-radius: 12px;
+    border: 1px solid #e4e4e4;
+    transition: 0.2s;
+}
+
+    .card:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+    }
+
+.card-icon {
+    background: #e5f9e8;
+    color: #20b653;
+    width: 70px;
+    height: 70px;
+    margin: 0 auto 15px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 32px;
+}
+.card i {
+    color: #20b653 !important;
+}
+
+.btn-ir {
+    background: #1db954;
+    border: none;
+    padding: 10px 25px;
+    color: #fff;
+    border-radius: 6px;
+    cursor: pointer;
+    margin-top: 15px;
+    width: 100%;
+    font-size: 15px;
+}
+
