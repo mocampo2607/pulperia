@@ -1,0 +1,204 @@
+﻿.nc-page {
+    padding: 24px;
+}
+
+.nc-title {
+    font-size: 34px;
+    margin: 0 0 18px;
+    font-weight: 800;
+}
+
+.nc-grid {
+    display: grid;
+    grid-template-columns: 1.35fr 1fr;
+    gap: 18px;
+    align-items: start;
+}
+
+.nc-card {
+    background: #fff;
+    border: 1px solid #eee;
+    border-radius: 14px;
+    padding: 18px;
+    box-shadow: 0 2px 10px rgba(0,0,0,.04);
+    margin-bottom: 18px;
+}
+
+.nc-card-title {
+    margin: 0 0 14px;
+    font-size: 18px;
+    font-weight: 800;
+}
+
+.nc-label {
+    display: block;
+    margin: 10px 0 6px;
+    font-size: 13px;
+    color: #333;
+}
+
+.nc-select, .nc-input {
+    width: 100%;
+    height: 40px;
+    border: 1px solid #e5e7eb;
+    border-radius: 10px;
+    padding: 0 12px;
+    outline: none;
+    background: #fff;
+}
+
+.nc-row {
+    display: flex;
+    gap: 12px;
+    margin-top: 12px;
+    align-items: end;
+}
+
+.nc-grow {
+    flex: 1;
+}
+
+.nc-btn {
+    height: 40px;
+    border: 0;
+    border-radius: 10px;
+    padding: 0 14px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.nc-btn-green {
+    background: #16a34a;
+    color: #fff;
+}
+
+.nc-btn-dark {
+    width: 100%;
+    margin-top: 14px;
+    background: #111827;
+    color: #fff;
+}
+
+.nc-btn-plus {
+    font-size: 18px;
+    margin-right: 8px;
+}
+
+.nc-subtitle {
+    font-size: 13px;
+    font-weight: 700;
+    color: #374151;
+    margin-bottom: 10px;
+}
+
+.nc-toggle {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 12px;
+}
+
+.nc-toggle-btn {
+    flex: 1;
+    height: 38px;
+    border-radius: 10px;
+    border: 1px solid #e5e7eb;
+    background: #fff;
+    cursor: pointer;
+    font-weight: 700;
+}
+
+.nc-toggle-active {
+    background: #16a34a;
+    color: #fff;
+    border-color: #16a34a;
+}
+
+.nc-table-wrap {
+    overflow-x: auto;
+}
+
+.nc-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+    .nc-table thead th {
+        font-size: 12px;
+        text-transform: none;
+        color: #374151;
+        border-bottom: 1px solid #eee;
+        padding: 10px 8px;
+    }
+
+    .nc-table tbody td {
+        border-bottom: 1px solid #f1f1f1;
+        padding: 12px 8px;
+        font-size: 13px;
+        vertical-align: middle;
+    }
+
+.nc-th-right {
+    text-align: right;
+}
+
+.nc-th-center {
+    text-align: center;
+}
+
+.nc-empty {
+    text-align: center;
+    padding: 18px 8px;
+    color: #6b7280;
+}
+
+.nc-qty {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    justify-content: center;
+}
+
+    .nc-qty button {
+        width: 26px;
+        height: 26px;
+        border-radius: 8px;
+        border: 1px solid #e5e7eb;
+        background: #fff;
+        cursor: pointer;
+        font-weight: 900;
+    }
+
+.nc-trash {
+    width: 34px;
+    height: 30px;
+    border-radius: 8px;
+    border: 0;
+    background: #ef4444;
+    color: #fff;
+    cursor: pointer;
+    font-weight: 900;
+}
+
+.nc-summary {
+    margin-top: 6px;
+}
+
+.nc-sum-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 0;
+    color: #374151;
+}
+
+.nc-hr {
+    border: 0;
+    border-top: 1px solid #eee;
+    margin: 10px 0;
+}
+
+.nc-sum-total {
+    display: flex;
+    justify-content: space-between;
+    padding-top: 10px;
+    font-size: 16px;
+}

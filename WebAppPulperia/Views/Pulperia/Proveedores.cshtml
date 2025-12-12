@@ -1,0 +1,65 @@
+﻿@{
+    ViewBag.Title = "Proveedores";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2>Proveedores</h2>
+
+<div class="tabla-inventario">
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Nombre</th>
+                <th>Contacto</th>
+                <th>Teléfono</th>
+            </tr>
+        </thead>
+        <tbody id="bodyTablaProveedores">
+            <!-- Se llena con JS -->
+        </tbody>
+    </table>
+</div>
+
+<div class="contenedor-crear-producto">
+
+    <h3>Crear Proveedor</h3>
+
+    <div class="fila-form">
+        <label>Nombre:</label>
+        <input type="text" id="txtNombreProveedor" />
+    </div>
+
+    <div class="fila-form">
+        <label>Contacto:</label>
+        <input type="text" id="txtContactoProveedor" />
+    </div>
+
+    <div class="fila-form">
+        <label>Teléfono:</label>
+        <input type="text" id="txtTelefonoProveedor" />
+    </div>
+
+    <button onclick="ProcesarCreacionProveedor()" class="btn-agregar-green">
+        Crear Proveedor
+    </button>
+
+    <hr />
+
+    <h3>Eliminar Proveedor</h3>
+
+    <div class="fila-form">
+        <label>ID del Proveedor:</label>
+        <input type="number" id="txtIdProveedorEliminar" />
+    </div>
+
+    <button onclick="ProcesarEliminarProveedor()" class="btn-agregar-red">
+        Eliminar Proveedor
+    </button>
+
+</div>
+
+@section Scripts {
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="~/Scripts/js/proovedores.js"></script>
+}

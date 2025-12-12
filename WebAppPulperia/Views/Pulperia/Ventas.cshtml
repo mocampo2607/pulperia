@@ -1,10 +1,9 @@
-﻿
-@{
+﻿@{
     ViewBag.Title = "Ventas";
     Layout = "~/Views/Shared/_Layout.cshtml";
+    <script src="~/Scripts/js/logicaVentas.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 }
-
-
 
 <!-- PANEL IZQUIERDO -->
 <div class="venta-left">
@@ -30,81 +29,13 @@
         </thead>
 
         <tbody>
-            <tr>
-                <td>Leche Deslactosada 1L</td>
-                <td>
-                    <div class="venta-qty">
-                        <button>-</button>
-                        <span>2</span>
-                        <button>+</button>
-                    </div>
-                </td>
-                <td>₡1,250.00</td>
-                <td>₡2,500.00</td>
-                <td><i class="venta-delete">Borrar</i></td>
-            </tr>
-
-            <tr>
-                <td>Huevos Grande x12</td>
-                <td>
-                    <div class="venta-qty">
-                        <button>-</button>
-                        <span>1</span>
-                        <button>+</button>
-                    </div>
-                </td>
-                <td>₡2,100.00</td>
-                <td>₡2,100.00</td>
-                <td><i class="venta-delete">Borrar</i></td>
-            </tr>
-
-            <tr>
-                <td>Pan Cuadrado Integral</td>
-                <td>
-                    <div class="venta-qty">
-                        <button>-</button>
-                        <span>1</span>
-                        <button>+</button>
-                    </div>
-                </td>
-                <td>₡1,575.00</td>
-                <td>₡1,575.00</td>
-                <td><i class="venta-delete">Borrar</i></td>
-            </tr>
-
-            <tr>
-                <td>Refresco Coca Cola 2.5L</td>
-                <td>
-                    <div class="venta-qty">
-                        <button>-</button>
-                        <span>3</span>
-                        <button>+</button>
-                    </div>
-                </td>
-                <td>₡1,800.00</td>
-                <td>₡5,400.00</td>
-                <td><i class="venta-delete">Borrar</i></td>
-            </tr>
-
-            <tr>
-                <td>Galletas Chocochips x200g</td>
-                <td>
-                    <div class="venta-qty">
-                        <button>-</button>
-                        <span>2</span>
-                        <button>+</button>
-                    </div>
-                </td>
-                <td>₡950.00</td>
-                <td>₡1,900.00</td>
-                <td><i class="venta-delete">Borrar</i></td>
-            </tr>
+            <!-- VACÍO – Se llenará dinámicamente con el modal -->
         </tbody>
     </table>
 
     <div class="venta-bottom-info">
-        <span>Total Artículos: 9</span>
-        <span>Total: <strong>₡13,475.00</strong></span>
+        <span>Total Artículos: 0</span>
+        <span>Total: <strong>₡0,00</strong></span>
     </div>
 
 </div>
@@ -114,7 +45,7 @@
 
     <div class="venta-total-box">
         <p>Total a Pagar:</p>
-        <h2>₡13,475.00</h2>
+        <h2>₡0,00</h2>
     </div>
 
     <label>Método de Pago:</label>
@@ -129,5 +60,24 @@
     <button class="venta-invoice-btn">Generar Factura</button>
 </div>
 
-</div>
 
+<!-- ========== MODAL PARA AGREGAR PRODUCTO ========== -->
+<div class="modal-bg" id="modalCrearProducto">
+    <div class="modal">
+        <h3>Agregar Producto</h3>
+
+        <label>Nombre:</label>
+        <input type="text" id="nuevoNombre">
+
+        <label>Precio (₡):</label>
+        <input type="number" id="nuevoPrecio" min="1">
+
+        <label>Cantidad:</label>
+        <input type="number" id="nuevoCantidad" min="1" value="1">
+
+        <div class="modal-buttons">
+            <button id="btnGuardarProducto">Guardar</button>
+            <button id="btnCerrarModal">Cancelar</button>
+        </div>
+    </div>
+</div>

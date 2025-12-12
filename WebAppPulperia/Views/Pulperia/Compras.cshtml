@@ -1,0 +1,127 @@
+﻿
+@{
+    ViewBag.Title = "Compras";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <link href="~/Content/css/compra.css" rel="stylesheet" />
+    <script src="~/Scripts/js/compra.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.29/jspdf.plugin.autotable.min.js"></script>
+
+}
+
+<div class="nc-page">
+    <h1 class="nc-title">Nueva Compra</h1>
+
+    <div class="nc-grid">
+
+        <!-- IZQUIERDA -->
+        <div class="nc-col">
+
+            <!-- Proveedor -->
+            <section class="nc-card">
+                <h2 class="nc-card-title">Proveedor</h2>
+
+                <label class="nc-label" for="ddlProveedor">Seleccionar Proveedor</label>
+                <select id="ddlProveedor" class="nc-select">
+                    <option value="">Cargando proveedores...</option>
+                </select>
+            </section>
+
+            <!-- Añadir producto -->
+            <section class="nc-card">
+                <h2 class="nc-card-title">Añadir Producto</h2>
+
+                <label class="nc-label" for="ddlProducto">Producto</label>
+                <select id="ddlProducto" class="nc-select">
+                    <option value="">Seleccione un proveedor primero</option>
+                </select>
+
+                <div class="nc-row">
+                    <div class="nc-grow">
+                        <label class="nc-label" for="txtCantidad">Cantidad</label>
+                        <input id="txtCantidad" class="nc-input" type="number" min="1" value="1" />
+                    </div>
+
+                    <button id="btnAgregar" class="nc-btn nc-btn-green" type="button">
+                        <span class="nc-btn-plus">+</span> Añadir al Carrito
+                    </button>
+                </div>
+            </section>
+
+            <!-- Carrito -->
+            <section class="nc-card">
+                <h2 class="nc-card-title">Carrito de Compras</h2>
+
+                <div class="nc-table-wrap">
+                    <table class="nc-table">
+                        <thead>
+                            <tr>
+                                <th>Producto</th>
+                                <th>Proveedor</th>
+                                <th class="nc-th-center">Cantidad</th>
+                                <th class="nc-th-right">Precio Unitario</th>
+                                <th class="nc-th-right">Total</th>
+                                <th class="nc-th-center">Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tbCarrito">
+                            <tr>
+                                <td colspan="6" class="nc-empty">Aún no hay productos en el carrito.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+        </div>
+
+        <!-- DERECHA -->
+        <div class="nc-col">
+
+            <!-- Logística -->
+            <section class="nc-card">
+                <h2 class="nc-card-title">Logística</h2>
+
+                <div class="nc-subtitle">Método de Entrega</div>
+                <div class="nc-toggle">
+                    <button id="btnEstandar" type="button" class="nc-toggle-btn nc-toggle-active">Estándar</button>
+                    <button id="btnRecojo" type="button" class="nc-toggle-btn">Recojo en Tienda</button>
+                </div>
+
+                <label class="nc-label" for="dtFecha">Fecha Esperada</label>
+                <input id="dtFecha" class="nc-input" type="date" />
+
+                <label class="nc-label" for="tmHora">Hora Esperada</label>
+                <input id="tmHora" class="nc-input" type="time" value="10:00" />
+            </section>
+
+            <!-- Resumen -->
+            <section class="nc-card">
+                <h2 class="nc-card-title">Resumen del Pedido</h2>
+
+                <div class="nc-summary">
+                    <div class="nc-sum-row">
+                        <span>Subtotal</span>
+                        <strong id="lbSubtotal">₡0</strong>
+                    </div>
+                    <div class="nc-sum-row">
+                        <span>Envío</span>
+                        <strong id="lbEnvio">₡0</strong>
+                    </div>
+                    <hr class="nc-hr" />
+                    <div class="nc-sum-total">
+                        <span>Total a Pagar</span>
+                        <strong id="lbTotal">₡0</strong>
+                    </div>
+                </div>
+
+                <button id="btnGuardar" type="button" class="nc-btn nc-btn-dark">
+                    Guardar Compra
+                </button>
+            </section>
+
+        </div>
+
+    </div>
+</div>

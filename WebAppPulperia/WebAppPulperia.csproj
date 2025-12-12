@@ -319,10 +319,12 @@
     <Content Include="Content\bootstrap.min.css" />
     <Content Include="Content\bootstrap.rtl.css" />
     <Content Include="Content\bootstrap.rtl.min.css" />
+    <Content Include="Content\css\compra.css" />
     <Content Include="Content\css\estilosDashboard.css" />
     <Content Include="Content\css\estilosHeaderFooter.css" />
     <Content Include="Content\css\estilosInventario.css" />
     <Content Include="Content\css\estilosLogin.css" />
+    <Content Include="Content\css\estilosProveedores.css" />
     <Content Include="Content\css\estilosVentas.css" />
     <Content Include="Content\img\iconoTienda.png" />
     <Content Include="favicon.ico" />
@@ -361,8 +363,12 @@
     <Content Include="Scripts\jquery.validate.min.js" />
     <Content Include="Scripts\jquery.validate.unobtrusive.js" />
     <Content Include="Scripts\jquery.validate.unobtrusive.min.js" />
+    <Content Include="Scripts\js\compra.js" />
+    <Content Include="Scripts\js\inventario.js" />
     <Content Include="Scripts\js\logica.js" />
     <Content Include="Scripts\js\logicaDashboard.js" />
+    <Content Include="Scripts\js\logicaVentas.js" />
+    <Content Include="Scripts\js\proovedores.js" />
     <Content Include="Scripts\modernizr-2.8.3.js" />
     <Content Include="Web.config" />
     <Content Include="Web.Debug.config">
@@ -383,6 +389,8 @@
     <Content Include="Views\Shared\_LayoutLogin.cshtml" />
     <Content Include="Views\Pulperia\Ventas.cshtml" />
     <Content Include="Views\Pulperia\Inventario.cshtml" />
+    <Content Include="Views\Pulperia\Compras.cshtml" />
+    <Content Include="Views\Pulperia\Proveedores.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />

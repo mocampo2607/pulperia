@@ -1,0 +1,98 @@
+﻿/* ======================================
+   TÍTULO
+====================================== */
+h2 {
+    font-size: 26px;
+    color: #333;
+    font-weight: 600;
+    margin-bottom: 15px;
+}
+
+/* ======================================
+   TABLA - IGUAL QUE INVENTARIO
+====================================== */
+.tabla-inventario {
+    margin-top: 20px;
+    background: #fff;
+    padding: 20px;
+    border-radius: 12px;
+    border: 1px solid #eee;
+}
+
+    .tabla-inventario table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+    .tabla-inventario th {
+        text-align: left;
+        background: #f1f1f1;
+        padding: 10px;
+        font-size: 15px;
+    }
+
+    .tabla-inventario td {
+        padding: 12px 10px;
+        border-bottom: 1px solid #eee;
+        font-size: 15px;
+    }
+
+/* Botones dentro de tabla */
+.btn-editar,
+.btn-eliminar {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 18px;
+}
+
+.btn-editar {
+    color: #007bff;
+}
+
+.btn-eliminar {
+    color: #d9534f;
+}
+
+/* ======================================
+   CONTENEDOR CREAR / ELIMINAR PROVEEDOR
+====================================== */
+.contenedor-crear-producto {
+    margin-top: 35px;
+    background: #fff;
+    padding: 20px;
+    border-radius: 12px;
+    border: 1px solid #eee;
+    width: 400px;
+}
+
+    .contenedor-crear-producto h3 {
+        margin-bottom: 15px;
+        font-size: 20px;
+        color: #333;
+    }
+
+.fila-form {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 12px;
+}
+
+    .fila-form label {
+        font-size: 14px;
+        color: #444;
+        margin-bottom: 4px;
+    }
+
+    .fila-form input {
+        padding: 10px;
+        border-radius: 8px;
+        border: 1px solid #ccc;
+    }
+
+/* Botón verde */
+.btn-agregar-green {
+    background: #06b040;
+    color: #fff;
+    padding: 12px;
+    bor

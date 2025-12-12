@@ -44,3 +44,27 @@ document.addEventListener("DOMContentLoaded", function () {
 
 });
 
+document.addEventListener("DOMContentLoaded", function () {
+
+    let btnInventario = document.getElementById("btnCompras");
+
+    if (btnInventario) {
+        btnInventario.addEventListener("click", function () {
+            window.location.href = '/Pulperia/Compras';
+        });
+    }
+
+});
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    let btnInventario = document.getElementById("btnProveedores");
+
+    if (btnInventario) {
+        btnInventario.addEventListener("click", function () {
+            window.location.href = '/Pulperia/Proveedores';
+        });
+    }
+
+});
+

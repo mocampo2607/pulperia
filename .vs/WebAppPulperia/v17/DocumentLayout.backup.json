@@ -1,0 +1,71 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\proyectos\\WebAppPulperia\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{79358F40-9A13-4368-8602-7AC2B3DD048D}|WebAppPulperia\\WebAppPulperia.csproj|c:\\proyectos\\webapppulperia\\webapppulperia\\scripts\\js\\compra.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
+      "RelativeMoniker": "D:0:0:{79358F40-9A13-4368-8602-7AC2B3DD048D}|WebAppPulperia\\WebAppPulperia.csproj|solutionrelative:webapppulperia\\scripts\\js\\compra.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{79358F40-9A13-4368-8602-7AC2B3DD048D}|WebAppPulperia\\WebAppPulperia.csproj|c:\\proyectos\\webapppulperia\\webapppulperia\\content\\css\\compra.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}",
+      "RelativeMoniker": "D:0:0:{79358F40-9A13-4368-8602-7AC2B3DD048D}|WebAppPulperia\\WebAppPulperia.csproj|solutionrelative:webapppulperia\\content\\css\\compra.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{79358F40-9A13-4368-8602-7AC2B3DD048D}|WebAppPulperia\\WebAppPulperia.csproj|c:\\proyectos\\webapppulperia\\webapppulperia\\views\\pulperia\\compras.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{79358F40-9A13-4368-8602-7AC2B3DD048D}|WebAppPulperia\\WebAppPulperia.csproj|solutionrelative:webapppulperia\\views\\pulperia\\compras.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 500,
+          "SelectedChildIndex": 2,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "Compras.cshtml",
+              "DocumentMoniker": "C:\\proyectos\\WebAppPulperia\\WebAppPulperia\\Views\\Pulperia\\Compras.cshtml",
+              "RelativeDocumentMoniker": "WebAppPulperia\\Views\\Pulperia\\Compras.cshtml",
+              "ToolTip": "C:\\proyectos\\WebAppPulperia\\WebAppPulperia\\Views\\Pulperia\\Compras.cshtml",
+              "RelativeToolTip": "WebAppPulperia\\Views\\Pulperia\\Compras.cshtml",
+              "ViewState": "AgIAAGQAAAAAAAAAAAAAAH0AAABHAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-12T19:19:48.318Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "compra.css",
+              "DocumentMoniker": "C:\\proyectos\\WebAppPulperia\\WebAppPulperia\\Content\\css\\compra.css",
+              "RelativeDocumentMoniker": "WebAppPulperia\\Content\\css\\compra.css",
+              "ToolTip": "C:\\proyectos\\WebAppPulperia\\WebAppPulperia\\Content\\css\\compra.css",
+              "RelativeToolTip": "WebAppPulperia\\Content\\css\\compra.css",
+              "ViewState": "AgIAAKoAAAAAAAAAAAAswMwAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003000|",
+              "WhenOpened": "2025-12-12T19:19:35.087Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "compra.js",
+              "DocumentMoniker": "C:\\proyectos\\WebAppPulperia\\WebAppPulperia\\Scripts\\js\\compra.js",
+              "RelativeDocumentMoniker": "WebAppPulperia\\Scripts\\js\\compra.js",
+              "ToolTip": "C:\\proyectos\\WebAppPulperia\\WebAppPulperia\\Scripts\\js\\compra.js",
+              "RelativeToolTip": "WebAppPulperia\\Scripts\\js\\compra.js",
+              "ViewState": "AgIAAK4AAAAAAAAAAAAAwM4AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
+              "WhenOpened": "2025-12-12T19:19:14.295Z",
+              "EditorCaption": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
